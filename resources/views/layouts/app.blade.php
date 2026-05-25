@@ -58,11 +58,19 @@
                 </a>
                 <a href="{{ route('pasien.index') }}"
                    class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                          {{ request()->routeIs('pasien.*') || request()->routeIs('kunjungan.*') ? 'bg-primary-50 text-primary-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                          {{ request()->routeIs('pasien.*') || request()->routeIs('kunjungan.*') || request()->routeIs('asesmen.*') ? 'bg-primary-50 text-primary-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
                     <span>Data Pasien</span>
+                </a>
+                <a href="{{ route('laporan.index') }}"
+                   class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors
+                          {{ request()->routeIs('laporan.*') ? 'bg-primary-50 text-primary-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Laporan</span>
                 </a>
             </nav>
         </div>
