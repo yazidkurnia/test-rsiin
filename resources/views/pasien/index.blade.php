@@ -133,9 +133,10 @@ $bayarCfg = [
             <tbody class="divide-y divide-gray-50">
                 @foreach($rows as $k)
                 @php
-                    $st  = $statusCfg[$k->status] ?? ['label' => $k->status, 'cls' => 'bg-gray-100 text-gray-600 ring-gray-200'];
-                    $bp  = $bayarCfg[$k->cara_bayar] ?? ['label' => $k->cara_bayar, 'cls' => 'bg-gray-100 text-gray-600'];
+                    $st       = $statusCfg[$k->status] ?? ['label' => $k->status, 'cls' => 'bg-gray-100 text-gray-600 ring-gray-200'];
+                    $bp       = $bayarCfg[$k->cara_bayar] ?? ['label' => $k->cara_bayar, 'cls' => 'bg-gray-100 text-gray-600'];
                     $canBatal = !in_array($k->status, ['selesai', 'batal']);
+                    $hasAsesm = (bool) $k->asesmen;
                 @endphp
                 <tr class="hover:bg-gray-50 transition-colors group">
                     <td class="px-4 py-3 whitespace-nowrap">
@@ -172,6 +173,24 @@ $bayarCfg = [
                     </td>
                     <td class="px-4 py-3 whitespace-nowrap">
                         <div class="flex items-center justify-end gap-1">
+
+                            {{-- Asesmen --}}
+                            <a href="{{ route('asesmen.form', $k) }}"
+                               title="{{ $hasAsesm ? 'Edit asesmen' : 'Isi asesmen' }}"
+                               class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors
+                                      {{ $hasAsesm ? 'text-teal-700 bg-teal-50 hover:bg-teal-100' : 'text-gray-600 hover:text-teal-700 hover:bg-teal-50' }}">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                                {{ $hasAsesm ? 'Asesmen ✓' : 'Asesmen' }}
+                            </a>
+
+                            {{-- Riwayat --}}
+                            <a href="{{ route('asesmen.riwayat', $k->pasien) }}"
+                               title="Riwayat asesmen"
+                               class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-indigo-700 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Riwayat
+                            </a>
+
                             {{-- Edit --}}
                             <a href="{{ route('kunjungan.edit', $k) }}"
                                title="Edit data"

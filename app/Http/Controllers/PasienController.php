@@ -11,20 +11,20 @@ class PasienController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Kunjungan::with(['pasien', 'poli', 'dokter'])
+        $query = Kunjungan::with(['pasien', 'poli', 'dokter', 'asesmen'])
             ->orderByDesc('tanggal_kunjungan')
             ->orderByDesc('id');
 
-        if ($cari = trim($request->get('cari', ''))) {
+        if ($cari = trim($request->input('cari', ''))) {
             $query->where(function ($q) use ($cari) {
-                $q->whereHas('pasien', fn($p) => $p
-                    ->where('nama', 'like', "%{$cari}%")
-                    ->orWhere('no_rm', 'like', "%{$cari}%")
-                )->orWhere('no_kunjungan', 'like', "%{$cari}%");
+                $q->whereHas('pasien', function ($p) use ($cari) {
+                    $p->where('nama', 'like', "%{$cari}%")
+                      ->orWhere('no_rm', 'like', "%{$cari}%");
+                })->orWhere('no_kunjungan', 'like', "%{$cari}%");
             });
         }
 
-        if ($status = $request->get('status')) {
+        if ($status = $request->input('status')) {
             $query->where('status', $status);
         }
 

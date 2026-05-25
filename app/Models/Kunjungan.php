@@ -30,4 +30,9 @@ class Kunjungan extends Model
     {
         return $this->belongsTo(Poli::class);
     }
+
+    public function asesmen()
+    {
+        return $this->hasOne(Asesmen::class);
+    }
 }
