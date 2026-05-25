@@ -2,13 +2,18 @@
 # see: https://developers.google.com/idx/guides/customize-idx-env
 {pkgs}: {
   # Which nixpkgs channel to use.
-  channel = "stable-24.11"; # or "unstable"
+  channel = "stable-24.05"; # or "unstable"
   # Use https://search.nixos.org/packages to find packages
   packages = [
     pkgs.php82
     pkgs.php82Packages.composer
-    pkgs.nodejs_22
+    pkgs.nodejs_20
   ];
+
+  services.mysql = {
+    enable = true;
+    package = pkgs.mariadb;
+  };
   # Sets environment variables in the workspace
   env = {};
   idx = {
